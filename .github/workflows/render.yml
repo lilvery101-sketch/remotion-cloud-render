@@ -1,0 +1,56 @@
+name: Render Remotion Video (Cloud Free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: '要渲染的合成 ID（默认 MainVideo）'
+        required: true
+        default: 'MainVideo'
+        type: string
+      output_name:
+        description: '输出文件名（不含路径）'
+        required: true
+        default: 'video.mp4'
+        type: string
+
+jobs:
+  render:
+    name: 在 Ubuntu 云端免费渲染 MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node.js 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 安装 Linux 中文字体（防止中文乱码）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -fv
+
+      - name: 安装项目依赖
+        run: npm ci
+
+      - name: 准备 Remotion 云端无头浏览器
+        run: npx remotion browser ensure
+
+      - name: 执行云端视频渲染
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.output_name }}" --codec=h264
+
+      - name: 上传成品 MP4 到 Artifacts（供网页端直接下载）
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video-${{ inputs.composition }}-${{ github.run_number }}
+          path: out/${{ inputs.output_name }}
+          retention-days: 14
+          if-no-files-found: error

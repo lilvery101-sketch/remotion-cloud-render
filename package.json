@@ -1,0 +1,34 @@
+{
+  "name": "remotion-lambda-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MainVideo out/video.mp4 --codec=h264",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/lambda": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cost-explorer": "^3.1189.0",
+    "@aws-sdk/client-ec2": "^3.1187.0",
+    "@aws-sdk/client-iam": "^3.1189.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-sts": "^3.1189.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}

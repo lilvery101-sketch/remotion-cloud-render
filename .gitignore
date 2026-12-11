@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+out/
+build/
+dist/
+.remotion/
+*.log
+.DS_Store
