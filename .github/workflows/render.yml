@@ -22,10 +22,10 @@ jobs:
 
     steps:
       - name: 拉取仓库代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: 配置 Node.js 环境
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -48,7 +48,7 @@ jobs:
           npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.output_name }}" --codec=h264
 
       - name: 上传成品 MP4 到 Artifacts（供网页端直接下载）
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: rendered-video-${{ inputs.composition }}-${{ github.run_number }}
           path: out/${{ inputs.output_name }}
